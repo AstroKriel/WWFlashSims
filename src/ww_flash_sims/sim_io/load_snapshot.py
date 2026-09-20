@@ -100,8 +100,9 @@ class FlashSnapshot:
         )
         return field_models.VectorField_3D.from_3d_varray(
             varray_3d=magnetic_varray_3d,
-            udomain_3d=self._get_udomain(),
-            field_label=r"\vec{b}",
+            uniform_domain_3d=self._get_udomain(),
+            field_name="magnetic",
+            latex_label=r"\vec{b}",
         )
 
     def load_3d_velocity_vfield(
@@ -114,8 +115,9 @@ class FlashSnapshot:
         )
         return field_models.VectorField_3D.from_3d_varray(
             varray_3d=velocity_varray_3d,
-            udomain_3d=self._get_udomain(),
-            field_label=r"\vec{v}",
+            uniform_domain_3d=self._get_udomain(),
+            field_name="velocity",
+            latex_label=r"\vec{v}",
         )
 
     def load_3d_density_sfield(
@@ -128,8 +130,9 @@ class FlashSnapshot:
         )
         return field_models.ScalarField_3D.from_3d_sarray(
             sarray_3d=density_sarray_3d,
-            udomain_3d=self._get_udomain(),
-            field_label=r"\rho",
+            uniform_domain_3d=self._get_udomain(),
+            field_name="density",
+            latex_label=r"\rho",
         )
 
 
