@@ -12,7 +12,7 @@ from typing import Any
 import numpy
 
 ## personal
-from jormi.ww_fields.fields_3d import domain_models, field_models
+from jormi.ww_fields.uniform_grid.fields_3d import domain_models, field_models
 
 ## local
 from ww_flash_sims.sim_io import _read_snapshot_fields
@@ -33,7 +33,7 @@ class FlashSnapshot:
     ) -> None:
         self.snapshot_path: Path = Path(snapshot_path)
         self._grid_properties: dict[str, Any] | None = None
-        self._udomain: domain_models.UniformDomain_3D | None = None
+        self._uniform_grid_domain: domain_models.UniformGridDomain_3D | None = None
 
     ##
     ## --- INFRASTRUCTURE
@@ -52,14 +52,14 @@ class FlashSnapshot:
                 )
         return self._grid_properties
 
-    def _get_udomain(
+    def _get_uniform_grid_domain(
         self,
-    ) -> domain_models.UniformDomain_3D:
-        if self._udomain is None:
-            self._udomain = _read_snapshot_metadata.read_uniform_domain(
+    ) -> domain_models.UniformGridDomain_3D:
+        if self._uniform_grid_domain is None:
+            self._uniform_grid_domain = _read_snapshot_metadata.read_uniform_grid_domain(
                 self._get_grid_properties(),
             )
-        return self._udomain
+        return self._uniform_grid_domain
 
     def _load_field(
         self,
@@ -100,7 +100,7 @@ class FlashSnapshot:
         )
         return field_models.VectorField_3D.from_3d_varray(
             varray_3d=magnetic_varray_3d,
-            uniform_domain_3d=self._get_udomain(),
+            uniform_grid_domain_3d=self._get_uniform_grid_domain(),
             field_name="magnetic",
             latex_label=r"\vec{b}",
         )
@@ -115,7 +115,7 @@ class FlashSnapshot:
         )
         return field_models.VectorField_3D.from_3d_varray(
             varray_3d=velocity_varray_3d,
-            uniform_domain_3d=self._get_udomain(),
+            uniform_grid_domain_3d=self._get_uniform_grid_domain(),
             field_name="velocity",
             latex_label=r"\vec{v}",
         )
@@ -130,7 +130,7 @@ class FlashSnapshot:
         )
         return field_models.ScalarField_3D.from_3d_sarray(
             sarray_3d=density_sarray_3d,
-            uniform_domain_3d=self._get_udomain(),
+            uniform_grid_domain_3d=self._get_uniform_grid_domain(),
             field_name="density",
             latex_label=r"\rho",
         )

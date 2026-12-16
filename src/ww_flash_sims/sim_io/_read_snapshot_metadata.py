@@ -13,7 +13,8 @@ import h5py
 import numpy
 
 ## personal (local)
-from jormi.ww_fields.fields_3d import domain_models
+from jormi.ww_fields.uniform_grid.fields_3d import domain_models
+from jormi.ww_types import bounds_types
 
 ##
 ## === FUNCTIONS
@@ -133,17 +134,31 @@ def read_grid_properties(
         return {}
 
 
-def read_uniform_domain(
+def read_uniform_grid_domain(
     grid_properties: dict[str, Any],
-) -> domain_models.UniformDomain_3D:
-    """Construct a UniformDomain_3D from grid properties."""
+) -> domain_models.UniformGridDomain_3D:
+    """Construct a UniformGridDomain_3D from grid properties."""
     num_cells_x = grid_properties["num_blocks_x"] * grid_properties["num_cells_per_block_x"]
     num_cells_y = grid_properties["num_blocks_y"] * grid_properties["num_cells_per_block_y"]
     num_cells_z = grid_properties["num_blocks_z"] * grid_properties["num_cells_per_block_z"]
-    return domain_models.UniformDomain_3D(
+    (x_min, x_max), (y_min, y_max), (z_min, z_max) = grid_properties["domain_bounds"]
+    return domain_models.UniformGridDomain_3D(
         periodicity=(True, True, True),
         resolution=(num_cells_x, num_cells_y, num_cells_z),
-        domain_bounds=grid_properties["domain_bounds"],
+        domain_bounds=(
+            bounds_types.StrictlyIncreasingBounds(
+                lower=x_min,
+                upper=x_max,
+            ),
+            bounds_types.StrictlyIncreasingBounds(
+                lower=y_min,
+                upper=y_max,
+            ),
+            bounds_types.StrictlyIncreasingBounds(
+                lower=z_min,
+                upper=z_max,
+            ),
+        ),
     )
 
 
