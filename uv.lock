@@ -251,7 +251,7 @@ dependencies = [
 [[package]]
 name = "jormi"
 version = "0.1.0"
-source = { git = "https://github.com/AstroKriel/PythonHelpers.git?rev=fb53ba24f195662926329420000aa4f938c12512#fb53ba24f195662926329420000aa4f938c12512" }
+source = { git = "https://github.com/AstroKriel/PythonHelpers.git?rev=784f7863abda0f1ed1c909b080057256439e7dfd#784f7863abda0f1ed1c909b080057256439e7dfd" }
 dependencies = [
     { name = "cmasher" },
     { name = "h5py" },
@@ -856,7 +856,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "h5py" },
-    { name = "jormi", git = "https://github.com/AstroKriel/PythonHelpers.git?rev=fb53ba24f195662926329420000aa4f938c12512" },
+    { name = "jormi", git = "https://github.com/AstroKriel/PythonHelpers.git?rev=784f7863abda0f1ed1c909b080057256439e7dfd" },
     { name = "numpy" },
 ]
 

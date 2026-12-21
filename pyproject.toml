@@ -14,7 +14,7 @@ dependencies = [
 ]
 
 [tool.uv.sources]
-jormi = { git = "https://github.com/AstroKriel/PythonHelpers.git", rev = "fb53ba24f195662926329420000aa4f938c12512" }
+jormi = { git = "https://github.com/AstroKriel/PythonHelpers.git", rev = "784f7863abda0f1ed1c909b080057256439e7dfd" }
 
 [build-system]
 requires = ["hatchling"]
