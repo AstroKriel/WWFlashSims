@@ -5,8 +5,8 @@
 ## Getting set up
 
 ```bash
-git clone git@github.com:AstroKriel/WWFlashSims.git ww-flash-sims
-cd ww-flash-sims
+git clone git@github.com:AstroKriel/WWFlashSims.git
+cd WWFlashSims
 uv sync
 ```
 
