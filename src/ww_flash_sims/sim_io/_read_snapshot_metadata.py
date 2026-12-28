@@ -13,8 +13,8 @@ import h5py
 import numpy
 
 ## personal (local)
+from heimdall import bounds_types
 from jormi.ww_fields.uniform_grid.fields_3d import domain_models
-from jormi.ww_types import bounds_types
 
 ##
 ## === FUNCTIONS
