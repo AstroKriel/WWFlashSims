@@ -301,7 +301,7 @@ dependencies = [
 [[package]]
 name = "jormi"
 version = "0.1.0"
-source = { git = "https://github.com/AstroKriel/PythonHelpers.git?rev=9188b7d21b7324705111c9efdb06624bd72aaabb#9188b7d21b7324705111c9efdb06624bd72aaabb" }
+source = { git = "https://github.com/AstroKriel/PythonToolkit.git?rev=9188b7d21b7324705111c9efdb06624bd72aaabb#9188b7d21b7324705111c9efdb06624bd72aaabb" }
 dependencies = [
     { name = "h5py" },
     { name = "heimdall", extra = ["arrays"] },
@@ -1042,7 +1042,7 @@ dev = [
 requires-dist = [
     { name = "h5py" },
     { name = "heimdall", git = "https://github.com/AstroKriel/TypeValidator.git?rev=0529890c8a3e9e11bc2d26561adabb5c88d61e9d" },
-    { name = "jormi", git = "https://github.com/AstroKriel/PythonHelpers.git?rev=9188b7d21b7324705111c9efdb06624bd72aaabb" },
+    { name = "jormi", git = "https://github.com/AstroKriel/PythonToolkit.git?rev=9188b7d21b7324705111c9efdb06624bd72aaabb" },
     { name = "numpy" },
 ]
 
