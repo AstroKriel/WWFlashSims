@@ -1,6 +1,6 @@
 # WWFlashSims (working with FLASH simulations)
 
-`ww_flash_sims` loads snapshots from FLASH ([Fryxell et al. 2000](https://ui.adsabs.harvard.edu/abs/2000ApJS..131..273F)) into [jormi](https://github.com/AstroKriel/PythonHelpers) field types, and reads the time series FLASH writes to its `.dat` files.
+`ww_flash_sims` loads snapshots from FLASH ([Fryxell et al. 2000](https://ui.adsabs.harvard.edu/abs/2000ApJS..131..273F)) into [jormi](https://github.com/AstroKriel/PythonToolkit) field types, and reads the time series FLASH writes to its `.dat` files.
 
 ## Getting set up
 
